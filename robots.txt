@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# استثناء ملفات البيانات الداخلية من الفهرسة
+Disallow: /data/
+Disallow: /components/
+
+Sitemap: https://alroush.sa/sitemap.xml

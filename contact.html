@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تواصل معنا — مؤسسة الروش لأعمال التكييف</title>
+  <meta name="description" content="تواصل مع مؤسسة الروش — هاتف، واتساب، بريد إلكتروني. فريقنا جاهز للرد على استفساراتك على مدار الساعة.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://alroush.sa/contact.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:title" content="تواصل معنا — مؤسسة الروش">
+  <meta property="og:description" content="فريقنا جاهز للرد على استفساراتك">
+  <meta property="og:url" content="https://alroush.sa/contact.html">
+  <meta property="og:image" content="https://alroush.sa/assets/images/logo/logo.png">
+
+  <meta name="theme-color" content="#0369a1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
+</head>
+<body>
+
+<div id="header-container"></div>
+
+<main>
+
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">الرئيسية</a>
+        <span>/</span>
+        <span>تواصل معنا</span>
+      </nav>
+      <h1>تواصل معنا</h1>
+      <p>فريقنا جاهز للرد على استفساراتك</p>
+    </div>
+  </section>
+
+  <!-- ─── Contact methods ─── -->
+  <section class="section" style="padding-bottom: 0;">
+    <div class="container">
+      <div class="grid grid-md-2 grid-lg-3" style="max-width: 1100px; margin: 0 auto;">
+
+        <a href="#" data-bind-href="phone-tel" class="contact-method-card fade-in">
+          <div class="icon brand">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="text">
+            <div class="label">اتصل مباشرة</div>
+            <div class="value font-en" data-bind="phone" dir="ltr">+966500000000</div>
+          </div>
+        </a>
+
+        <a href="#" data-bind-href="whatsapp-url" target="_blank" rel="noopener noreferrer" class="contact-method-card fade-in">
+          <div class="icon green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01S14.69 2 12.04 2"/></svg>
+          </div>
+          <div class="text">
+            <div class="label">واتساب</div>
+            <div class="value font-en" data-bind="whatsapp" dir="ltr">+966500000000</div>
+          </div>
+        </a>
+
+        <a href="#" data-bind-href="email-mailto" class="contact-method-card fade-in">
+          <div class="icon brand">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="text">
+            <div class="label">بريد إلكتروني</div>
+            <div class="value" data-bind="email" style="word-break: break-all;">info@alroush.sa</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Form + Info ─── -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Form -->
+        <div class="form-card">
+          <div class="form-header">
+            <h2>أرسل لنا رسالة</h2>
+            <p>سنتواصل معك في أقرب وقت</p>
+          </div>
+          <div class="form-body">
+            <div id="contact-alert"></div>
+
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label class="form-label required" for="ct-name">الاسم الكامل</label>
+                <input id="ct-name" name="name" type="text" class="form-input" required maxlength="100" placeholder="أدخل اسمك">
+              </div>
+
+              <div class="form-row form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="ct-phone">رقم الجوال</label>
+                  <input id="ct-phone" name="phone" type="tel" class="form-input font-en" dir="ltr" placeholder="05xxxxxxxx">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ct-email">البريد الإلكتروني</label>
+                  <input id="ct-email" name="email" type="email" class="form-input font-en" dir="ltr" placeholder="example@mail.com">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ct-subject">الموضوع</label>
+                <input id="ct-subject" name="subject" type="text" class="form-input" maxlength="200" placeholder="موضوع الرسالة">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label required" for="ct-message">الرسالة</label>
+                <textarea id="ct-message" name="message" class="form-textarea" required rows="5" maxlength="2000" placeholder="اكتب رسالتك هنا..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                إرسال الرسالة
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Info side -->
+        <aside>
+          <div class="info-card">
+            <h3>معلومات التواصل</h3>
+            <ul>
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div>
+                  <div class="label">العنوان</div>
+                  <div class="value" data-bind="addressAr">المملكة العربية السعودية</div>
+                </div>
+              </li>
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div>
+                  <div class="label">ساعات العمل</div>
+                  <div class="value" data-bind="workingHours">24 ساعة / 7 أيام أسبوعياً</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="official-data-card">
+            <h3>البيانات الرسمية</h3>
+            <ul>
+              <li>
+                <span>الرقم الضريبي:</span>
+                <span class="value font-en" data-bind="taxNumber" dir="ltr">310633278700003</span>
+              </li>
+              <li>
+                <span>السجل التجاري:</span>
+                <span class="value font-en" data-bind="commercialRegistration" dir="ltr">3550147423</span>
+              </li>
+            </ul>
+            <p style="margin-top: var(--space-4); font-size: var(--text-xs); color: var(--gray-500); line-height: 1.6;">
+              بيانات التحويل البنكي تُرسل فقط للعملاء عند إصدار الفاتورة.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-container"></div>
+
+<style>
+  .contact-method-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition);
+  }
+  .contact-method-card:hover {
+    border-color: var(--brand-400);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+  .contact-method-card .icon {
+    width: 56px; height: 56px;
+    border-radius: var(--radius-lg);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    flex-shrink: 0;
+  }
+  .contact-method-card .icon.brand { background: var(--gradient-brand); }
+  .contact-method-card .icon.green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+  .contact-method-card .text .label {
+    font-size: var(--text-xs);
+    color: var(--gray-500);
+  }
+  .contact-method-card .text .value {
+    font-weight: 700;
+    color: var(--gray-900);
+    font-size: var(--text-base);
+    margin-top: 2px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  @media (min-width: 1024px) {
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .form-card {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+  }
+  .form-header {
+    background: linear-gradient(to right, var(--brand-600), var(--brand-800));
+    color: white;
+    padding: var(--space-5) var(--space-6);
+  }
+  .form-header h2 { font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-1); }
+  .form-header p { color: var(--brand-100); font-size: var(--text-sm); }
+  .form-body { padding: var(--space-6); }
+  @media (min-width: 768px) { .form-body { padding: var(--space-8); } }
+
+  .info-card {
+    background: linear-gradient(135deg, var(--brand-700), var(--brand-900));
+    color: white;
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    margin-bottom: var(--space-5);
+  }
+  .info-card h3 { font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-5); }
+  .info-card ul { list-style: none; }
+  .info-card li {
+    display: flex; gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+  .info-card li:last-child { margin-bottom: 0; }
+  .info-card .label { color: var(--brand-200); font-size: var(--text-sm); }
+  .info-card .value { font-weight: 600; margin-top: 2px; }
+
+  .official-data-card {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+  }
+  .official-data-card h3 { font-size: var(--text-lg); font-weight: 700; color: var(--gray-900); margin-bottom: var(--space-4); }
+  .official-data-card ul { list-style: none; }
+  .official-data-card li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: var(--text-sm);
+    gap: var(--space-3);
+  }
+  .official-data-card li:last-child { border-bottom: none; }
+  .official-data-card li > span:first-child { color: var(--gray-600); flex-shrink: 0; }
+  .official-data-card .value { font-weight: 700; color: var(--gray-900); text-align: left; }
+</style>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/footer.js"></script>
+<script src="assets/js/settings.js"></script>
+<script src="assets/js/contact-form.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خدماتنا — تركيب وصيانة وتنظيف المكيفات | مؤسسة الروش</title>
+  <meta name="description" content="خدمات تركيب وصيانة وتنظيف المكيفات — حلول متكاملة للمنازل والمنشآت التجارية في جميع مدن المملكة العربية السعودية.">
+  <meta name="keywords" content="خدمات تكييف, تركيب مكيفات, صيانة مكيفات, تنظيف مكيفات, عقود صيانة, فحص مكيفات">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://alroush.sa/services.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:title" content="خدماتنا المتكاملة — مؤسسة الروش">
+  <meta property="og:description" content="حلول شاملة لجميع احتياجاتك في أنظمة التكييف والتبريد">
+  <meta property="og:url" content="https://alroush.sa/services.html">
+  <meta property="og:image" content="https://alroush.sa/assets/images/logo/logo.png">
+
+  <meta name="theme-color" content="#0369a1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
+</head>
+<body>
+
+<div id="header-container"></div>
+
+<main>
+
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">الرئيسية</a>
+        <span>/</span>
+        <span>خدماتنا</span>
+      </nav>
+      <h1>خدماتنا المتكاملة</h1>
+      <p>حلول شاملة لجميع احتياجاتك في أنظمة التكييف والتبريد</p>
+    </div>
+  </section>
+
+  <!-- All services -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-sm-2 grid-lg-3" id="services-grid-all">
+        <p class="text-center-loader">جارٍ تحميل الخدمات...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work process -->
+  <section class="section" style="background: linear-gradient(to bottom right, var(--gray-50), var(--brand-50));">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">آلية العمل</span>
+        <h2 id="process-title">كيف نعمل معك؟</h2>
+        <p id="process-subtitle">خطوات بسيطة وواضحة</p>
+      </div>
+      <div class="grid grid-sm-2 grid-lg-4" id="process-steps"></div>
+    </div>
+  </section>
+
+  <div id="cta-container"></div>
+
+</main>
+
+<div id="footer-container"></div>
+
+<style>
+  .process-step { text-align: center; }
+  .process-step .num-circle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 80px; height: 80px; background: white; color: var(--brand-600);
+    border: 2px solid var(--brand-200); border-radius: var(--radius-xl);
+    font-size: var(--text-3xl); font-weight: 900; box-shadow: var(--shadow-lg);
+    margin-bottom: var(--space-4); font-family: var(--font-en);
+  }
+  .process-step h3 { font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-2); }
+  .process-step p { color: var(--gray-600); font-size: var(--text-sm); }
+</style>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/footer.js"></script>
+<script src="assets/js/settings.js"></script>
+<script src="assets/js/services.js"></script>
+
+<script>
+  (async () => {
+    const res = await fetch('components/cta.html');
+    if (res.ok) document.getElementById('cta-container').innerHTML = await res.text();
+  })();
+
+  (async () => {
+    const { loadJSON, $, escapeHTML } = window.Utils;
+    const c = await loadJSON('data/site-content.json');
+    if (c?.workProcess) {
+      if (c.workProcess.titleAr)    $('#process-title').textContent    = c.workProcess.titleAr;
+      if (c.workProcess.subtitleAr) $('#process-subtitle').textContent = c.workProcess.subtitleAr;
+      if (Array.isArray(c.workProcess.steps)) {
+        $('#process-steps').innerHTML = c.workProcess.steps.map((step) => `
+          <div class="process-step fade-in">
+            <div class="num-circle">${escapeHTML(step.num)}</div>
+            <h3>${escapeHTML(step.title)}</h3>
+            <p>${escapeHTML(step.desc)}</p>
+          </div>
+        `).join('');
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>
