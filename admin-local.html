@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم المحلية — الروش</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #0369a1;
+      --brand-light: #0ea5e9;
+      --brand-bg: #f0f9ff;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* ═══════════════ Layout ═══════════════ */
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+    @media (max-width: 900px) {
+      .admin-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ═══════════════ Sidebar ═══════════════ */
+    .sidebar {
+      background: linear-gradient(180deg, #0c4a6e 0%, #0f172a 100%);
+      color: white;
+      padding: 1.5rem 1rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    @media (max-width: 900px) {
+      .sidebar { position: static; height: auto; }
+    }
+
+    .sidebar-header {
+      padding: 0 0.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 1rem;
+    }
+    .sidebar-header h1 { font-size: 1rem; font-weight: 700; }
+    .sidebar-header p { font-size: 0.75rem; color: #94a3b8; margin-top: 4px; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 2px;
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: right;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
+    .nav-item.active {
+      background: var(--brand);
+      color: white;
+      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.4);
+    }
+    .nav-item-icon { font-size: 1.25rem; flex-shrink: 0; }
+
+    .sidebar-footer {
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ═══════════════ Main ═══════════════ */
+    .main {
+      padding: 2rem;
+      max-width: 1200px;
+    }
+    @media (max-width: 600px) { .main { padding: 1rem; } }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .page-subtitle {
+      color: var(--gray-500);
+      font-size: 0.875rem;
+      margin-top: 4px;
+    }
+
+    /* ═══════════════ Tabs content ═══════════════ */
+    .tab { display: none; }
+    .tab.active { display: block; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ═══════════════ Buttons ═══════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--brand);
+      color: white;
+    }
+    .btn-primary:hover { background: #075985; box-shadow: 0 4px 12px rgba(3,105,161,0.3); }
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+    .btn-success:hover { background: #059669; }
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+    .btn-danger:hover { background: #dc2626; }
+    .btn-outline {
+      background: white;
+      border: 1px solid var(--gray-300);
+      color: var(--gray-700);
+    }
+    .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
+    .btn-sm { padding: 0.375rem 0.75rem; font-size: 0.8rem; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ═══════════════ Cards & Forms ═══════════════ */
+    .card {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      gap: 1rem;
+    }
+    .card-title { font-weight: 700; font-size: 1rem; }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 0.375rem;
+    }
+    .field label .hint {
+      font-weight: 400;
+      color: var(--gray-500);
+      font-size: 0.75rem;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--gray-300);
+      border-radius: 6px;
+      background: white;
+      transition: border-color 0.15s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(3,105,161,0.1);
+    }
+    .field textarea { resize: vertical; min-height: 80px; }
+    .field .check {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    .field .check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .section {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .section-header {
+      padding: 1rem 1.25rem;
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-200);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    .section-header:hover { background: var(--gray-100); }
+    .section-body {
+      padding: 1.25rem;
+    }
+    .section-body.collapsed { display: none; }
+
+    /* ═══════════════ List items ═══════════════ */
+    .list-item {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    .list-item:hover { border-color: var(--brand-light); }
+    .list-item.inactive { opacity: 0.5; border-style: dashed; }
+
+    .list-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      background: var(--gray-50);
+      cursor: pointer;
+      gap: 0.5rem;
+    }
+    .list-item-title {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .list-item-actions {
+      display: flex;
+      gap: 0.375rem;
+    }
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--gray-300);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-700);
+      transition: all 0.15s;
+    }
+    .icon-btn:hover { background: var(--gray-100); }
+    .icon-btn.danger:hover { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
+
+    .list-item-body {
+      padding: 1rem;
+      border-top: 1px solid var(--gray-100);
+      display: none;
+    }
+    .list-item.open .list-item-body { display: block; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--brand-bg);
+      color: var(--brand);
+    }
+    .badge.featured { background: #fef3c7; color: #92400e; }
+    .badge.inactive { background: #fee2e2; color: #991b1b; }
+
+    /* ═══════════════ Features list (chips) ═══════════════ */
+    .chip-input {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      padding: 0.5rem;
+      border: 1px solid var(--gray-300);
+      border-radius: 6px;
+      min-height: 44px;
+      background: white;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      background: var(--brand-bg);
+      color: var(--brand);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .chip button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+      font-weight: 700;
+      padding: 0 2px;
+    }
+    .chip-input input {
+      border: none;
+      outline: none;
+      flex: 1;
+      min-width: 100px;
+      background: transparent;
+    }
+
+    /* ═══════════════ Toast ═══════════════ */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gray-900);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s;
+      font-size: 0.875rem;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
+
+    /* ═══════════════ Stats ═══════════════ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .stat-value { font-size: 2rem; font-weight: 800; color: var(--brand); }
+    .stat-label { font-size: 0.8rem; color: var(--gray-500); margin-top: 4px; }
+
+    /* ═══════════════ Quick start banner ═══════════════ */
+    .banner {
+      background: linear-gradient(135deg, #0369a1, #075985);
+      color: white;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .banner .icon { font-size: 2rem; }
+    .banner h3 { font-size: 1rem; margin-bottom: 2px; }
+    .banner p { font-size: 0.85rem; opacity: 0.9; }
+
+    /* ═══════════════ Empty state ═══════════════ */
+    .empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--gray-500);
+    }
+    .empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.3; }
+
+    /* ═══════════════ Save modal ═══════════════ */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-bg.show { display: flex; }
+    .modal {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+    .modal h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .modal p { color: var(--gray-500); margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .modal-actions { display: flex; gap: 0.5rem; justify-content: center; }
+  </style>
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- ═══════════════ Sidebar ═══════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>لوحة التحكم</h1>
+      <p>مؤسسة الروش — وضع محلي</p>
+    </div>
+
+    <nav>
+      <button class="nav-item active" data-tab="dashboard">
+        <span class="nav-item-icon">📊</span>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <span class="nav-item-icon">⚙️</span>
+        <span>الإعدادات العامة</span>
+      </button>
+      <button class="nav-item" data-tab="services">
+        <span class="nav-item-icon">🛠</span>
+        <span>الخدمات</span>
+      </button>
+      <button class="nav-item" data-tab="projects">
+        <span class="nav-item-icon">🏗</span>
+        <span>المشاريع</span>
+      </button>
+      <button class="nav-item" data-tab="testimonials">
+        <span class="nav-item-icon">💬</span>
+        <span>آراء العملاء</span>
+      </button>
+      <button class="nav-item" data-tab="content">
+        <span class="nav-item-icon">📄</span>
+        <span>محتوى الصفحات</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn btn-success" style="width:100%;" onclick="openSaveModal()">
+        💾 حفظ التغييرات
+      </button>
+      <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.75rem; text-align:center;">
+        التغييرات محفوظة محلياً في المتصفح حتى الحفظ
+      </p>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ Main ═══════════════ -->
+  <main class="main">
+
+    <!-- Dashboard -->
+    <div class="tab active" id="tab-dashboard">
+      <div class="page-header">
+        <div>
+          <div class="page-title">الرئيسية</div>
+          <div class="page-subtitle">نظرة عامة على محتوى الموقع</div>
+        </div>
+      </div>
+
+      <div class="banner">
+        <div class="icon">👋</div>
+        <div style="flex:1;">
+          <h3>مرحباً بك في لوحة التحكم المحلية</h3>
+          <p>عدّل البيانات من القائمة الجانبية، ثم اضغط "حفظ التغييرات" لتنزيل الحزمة الجاهزة للرفع على Netlify.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-value" id="stat-services">0</div>
+          <div class="stat-label">خدمة مسجّلة</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="stat-projects">0</div>
+          <div class="stat-label">مشروع في المعرض</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="stat-testimonials">0</div>
+          <div class="stat-label">رأي عميل</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="stat-changes">0</div>
+          <div class="stat-label">تغيير غير محفوظ</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📖 كيف تستخدم لوحة التحكم؟</div>
+          </div>
+        </div>
+        <ol style="padding-right: 1.5rem; line-height: 2; font-size: 0.9rem; color: var(--gray-700);">
+          <li>اختر القسم المطلوب من القائمة الجانبية</li>
+          <li>عدّل البيانات، أضف عناصر جديدة، أو احذف القديمة</li>
+          <li>اضغط <strong>"حفظ التغييرات"</strong> — سيتم تنزيل ملف ZIP</li>
+          <li>استخرج محتويات ZIP داخل مجلد <code style="background:#fef3c7; padding:2px 6px; border-radius:4px;">alrosh-v4/data/</code> (يستبدل الملفات القديمة)</li>
+          <li>اسحب مجلد <code style="background:#fef3c7; padding:2px 6px; border-radius:4px;">alrosh-v4</code> على <a href="https://app.netlify.com/drop" target="_blank" style="color: var(--brand); font-weight:700;">Netlify Drop</a></li>
+          <li>✅ الموقع محدّث</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="tab" id="tab-settings">
+      <div class="page-header">
+        <div>
+          <div class="page-title">⚙️ الإعدادات العامة</div>
+          <div class="page-subtitle">معلومات الشركة، التواصل، الأرقام الرسمية</div>
+        </div>
+      </div>
+      <div id="settings-form"></div>
+    </div>
+
+    <!-- Services -->
+    <div class="tab" id="tab-services">
+      <div class="page-header">
+        <div>
+          <div class="page-title">🛠 الخدمات</div>
+          <div class="page-subtitle">قائمة الخدمات المعروضة على الموقع</div>
+        </div>
+        <button class="btn btn-primary" onclick="addService()">+ إضافة خدمة</button>
+      </div>
+      <div id="services-list"></div>
+    </div>
+
+    <!-- Projects -->
+    <div class="tab" id="tab-projects">
+      <div class="page-header">
+        <div>
+          <div class="page-title">🏗 المشاريع</div>
+          <div class="page-subtitle">معرض الأعمال المنجزة</div>
+        </div>
+        <button class="btn btn-primary" onclick="addProject()">+ إضافة مشروع</button>
+      </div>
+      <div id="projects-list"></div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="tab" id="tab-testimonials">
+      <div class="page-header">
+        <div>
+          <div class="page-title">💬 آراء العملاء</div>
+          <div class="page-subtitle">شهادات وتقييمات العملاء</div>
+        </div>
+        <button class="btn btn-primary" onclick="addTestimonial()">+ إضافة رأي</button>
+      </div>
+      <div id="testimonials-list"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="tab" id="tab-content">
+      <div class="page-header">
+        <div>
+          <div class="page-title">📄 محتوى الصفحات</div>
+          <div class="page-subtitle">نصوص Hero، عن المؤسسة، الرؤية، الرسالة، القيم</div>
+        </div>
+      </div>
+      <div id="content-form"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══════════════ Save Modal ═══════════════ -->
+<div class="modal-bg" id="save-modal">
+  <div class="modal">
+    <div style="font-size: 3rem; margin-bottom: 1rem;">💾</div>
+    <h2>حفظ التغييرات</h2>
+    <p>سيتم تنزيل ملف ZIP يحتوي ملفات JSON المحدّثة. استخرجها داخل مجلد <strong>data/</strong> لاستبدال الملفات القديمة.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeSaveModal()">إلغاء</button>
+      <button class="btn btn-success" onclick="downloadZip()">تنزيل الحزمة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- JSZip CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   Admin Local - Core Logic
+   ═══════════════════════════════════════════════════════════════ */
+
+// ─── State ─────────────────────────────────────────────────────
+const state = {
+  settings: null,
+  services: [],
+  projects: [],
+  testimonials: [],
+  content: null,
+  changed: new Set(),
+};
+
+const ICON_OPTIONS = [
+  { value: 'snowflake', label: '❄️ ندفة (تركيب)' },
+  { value: 'tools',     label: '🔧 أدوات (صيانة)' },
+  { value: 'spray',     label: '🚿 بخاخ (تنظيف)' },
+  { value: 'network',   label: '🌐 شبكة (تمديدات)' },
+  { value: 'contract',  label: '📄 عقد' },
+  { value: 'search',    label: '🔍 فحص' },
+  { value: 'team',      label: '👥 فريق' },
+  { value: 'shield',    label: '🛡 درع' },
+  { value: 'clock',     label: '⏰ وقت' },
+  { value: 'price',     label: '💰 سعر' },
+  { value: 'check',     label: '✓ صح' },
+];
+
+// ─── Utils ─────────────────────────────────────────────────────
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+function toast(msg, type = '') {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function markChanged(key) {
+  state.changed.add(key);
+  $('#stat-changes').textContent = state.changed.size;
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+  );
+}
+
+// ─── Data loader ────────────────────────────────────────────────
+async function loadData() {
+  try {
+    const [settings, services, projects, testimonials, content] = await Promise.all([
+      fetch('data/settings.json').then(r => r.json()),
+      fetch('data/services.json').then(r => r.json()),
+      fetch('data/projects.json').then(r => r.json()),
+      fetch('data/testimonials.json').then(r => r.json()),
+      fetch('data/site-content.json').then(r => r.json()),
+    ]);
+
+    state.settings = settings;
+    state.services = services.items || [];
+    state.projects = projects.items || [];
+    state.testimonials = testimonials.items || [];
+    state.content = content;
+
+    // Stats
+    $('#stat-services').textContent = state.services.length;
+    $('#stat-projects').textContent = state.projects.length;
+    $('#stat-testimonials').textContent = state.testimonials.length;
+
+    renderAll();
+    toast('✓ تم تحميل البيانات', 'success');
+  } catch (err) {
+    console.error(err);
+    toast('⚠ فشل تحميل البيانات — تأكد من تشغيل preview.cmd', 'error');
+  }
+}
+
+// ─── Tab switching ──────────────────────────────────────────────
+$$('.nav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.nav-item').forEach(b => b.classList.remove('active'));
+    $$('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    $('#tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ─── Render everything ──────────────────────────────────────────
+function renderAll() {
+  renderSettings();
+  renderServices();
+  renderProjects();
+  renderTestimonials();
+  renderContent();
+}
+
+// ════════════════════════════════════════════════════════════════
+// SETTINGS
+// ════════════════════════════════════════════════════════════════
+function renderSettings() {
+  const s = state.settings;
+  if (!s) return;
+
+  $('#settings-form').innerHTML = `
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span>🏢 بيانات الشركة</span>
+        <span>▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field">
+            <label>الاسم (عربي)</label>
+            <input type="text" data-bind="company.nameAr" value="${esc(s.company.nameAr)}">
+          </div>
+          <div class="field">
+            <label>الاسم (إنجليزي)</label>
+            <input type="text" data-bind="company.nameEn" value="${esc(s.company.nameEn)}">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>مسار الشعار <span class="hint">(relative path)</span></label>
+            <input type="text" data-bind="company.logoPath" value="${esc(s.company.logoPath)}">
+          </div>
+          <div class="field">
+            <label>مسار الأيقونة</label>
+            <input type="text" data-bind="company.faviconPath" value="${esc(s.company.faviconPath)}">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span>📞 معلومات التواصل</span>
+        <span>▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field">
+            <label>الجوال <span class="hint">(+966...)</span></label>
+            <input type="text" dir="ltr" data-bind="contact.phone" value="${esc(s.contact.phone)}">
+          </div>
+          <div class="field">
+            <label>واتساب <span class="hint">(بدون +، مثل 966500000000)</span></label>
+            <input type="text" dir="ltr" data-bind="contact.whatsapp" value="${esc(s.contact.whatsapp)}">
+          </div>
+        </div>
+        <div class="field">
+          <label>البريد الإلكتروني</label>
+          <input type="email" dir="ltr" data-bind="contact.email" value="${esc(s.contact.email)}">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>العنوان (عربي)</label>
+            <input type="text" data-bind="contact.addressAr" value="${esc(s.contact.addressAr)}">
+          </div>
+          <div class="field">
+            <label>العنوان (إنجليزي)</label>
+            <input type="text" dir="ltr" data-bind="contact.addressEn" value="${esc(s.contact.addressEn || '')}">
+          </div>
+        </div>
+        <div class="field">
+          <label>ساعات العمل</label>
+          <input type="text" data-bind="contact.workingHours" value="${esc(s.contact.workingHours)}">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span>📋 البيانات الرسمية</span>
+        <span>▼</span>
+      </div>
+      <div class="section-body">
+        <div style="background:#fef3c7; border:1px solid #fde68a; border-radius:8px; padding:0.75rem; margin-bottom:1rem; font-size:0.8rem; color:#92400e;">
+          ⚠️ الرقم الضريبي والسجل فقط — <strong>لا تضع بيانات بنكية هنا</strong>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>الرقم الضريبي</label>
+            <input type="text" dir="ltr" data-bind="official.taxNumber" value="${esc(s.official.taxNumber)}">
+          </div>
+          <div class="field">
+            <label>السجل التجاري</label>
+            <input type="text" dir="ltr" data-bind="official.commercialRegistration" value="${esc(s.official.commercialRegistration)}">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span>📱 الروابط الاجتماعية</span>
+        <span>▼</span>
+      </div>
+      <div class="section-body">
+        ${['facebook', 'twitter', 'instagram', 'linkedin'].map(key => `
+          <div class="field">
+            <label>${key.charAt(0).toUpperCase() + key.slice(1)}</label>
+            <input type="url" dir="ltr" placeholder="https://..." data-bind="social.${key}" value="${esc(s.social?.[key] || '')}">
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span>🔢 الأرقام (تظهر في الصفحة الرئيسية)</span>
+        <span>▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field">
+            <label>عدد المشاريع</label>
+            <input type="number" data-bind="counters.projects" value="${s.counters.projects}">
+          </div>
+          <div class="field">
+            <label>عدد العملاء</label>
+            <input type="number" data-bind="counters.clients" value="${s.counters.clients}">
+          </div>
+        </div>
+        <div class="field">
+          <label>سنوات الخبرة</label>
+          <input type="number" data-bind="counters.experienceYears" value="${s.counters.experienceYears}">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span>📧 Formspree (استقبال الطلبات)</span>
+        <span>▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>رابط Formspree <span class="hint">(https://formspree.io/f/...)</span></label>
+          <input type="text" dir="ltr" data-bind="formspree.endpoint" value="${esc(s.formspree.endpoint)}">
+        </div>
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" data-bind="formspree.enabled" ${s.formspree.enabled ? 'checked' : ''}>
+            <span>مفعّل</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span>🔍 SEO</span>
+        <span>▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>الكلمات المفتاحية</label>
+          <textarea data-bind="seo.keywords" rows="2">${esc(s.seo.keywords)}</textarea>
+        </div>
+        <div class="field">
+          <label>وصف الموقع</label>
+          <textarea data-bind="seo.description" rows="3">${esc(s.seo.description)}</textarea>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Bind events
+  $$('#settings-form [data-bind]').forEach(input => {
+    input.addEventListener('input', () => {
+      const path = input.dataset.bind.split('.');
+      let obj = state.settings;
+      for (let i = 0; i < path.length - 1; i++) obj = obj[path[i]] = obj[path[i]] || {};
+      let val = input.type === 'checkbox' ? input.checked :
+                input.type === 'number' ? parseFloat(input.value) || 0 :
+                input.value;
+      obj[path[path.length - 1]] = val;
+      markChanged('settings');
+    });
+  });
+}
+
+function toggleSection(header) {
+  header.nextElementSibling.classList.toggle('collapsed');
+}
+
+// ════════════════════════════════════════════════════════════════
+// SERVICES
+// ════════════════════════════════════════════════════════════════
+function renderServices() {
+  const list = $('#services-list');
+  if (state.services.length === 0) {
+    list.innerHTML = '<div class="empty"><div class="empty-icon">🛠</div><p>لا توجد خدمات. اضغط "إضافة خدمة" للبدء.</p></div>';
+    return;
+  }
+
+  list.innerHTML = state.services.map((s, idx) => `
+    <div class="list-item ${s.active === false ? 'inactive' : ''}" data-idx="${idx}">
+      <div class="list-item-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="list-item-title">
+          <span>${esc(s.title)}</span>
+          ${s.featured ? '<span class="badge featured">مميزة</span>' : ''}
+          ${s.active === false ? '<span class="badge inactive">غير نشطة</span>' : ''}
+        </div>
+        <div class="list-item-actions" onclick="event.stopPropagation()">
+          <button class="icon-btn" onclick="moveService(${idx}, -1)" title="أعلى">▲</button>
+          <button class="icon-btn" onclick="moveService(${idx}, 1)" title="أسفل">▼</button>
+          <button class="icon-btn danger" onclick="deleteService(${idx})" title="حذف">🗑</button>
+        </div>
+      </div>
+      <div class="list-item-body">
+        <div class="field-row">
+          <div class="field">
+            <label>العنوان</label>
+            <input type="text" data-service-field="title" value="${esc(s.title)}">
+          </div>
+          <div class="field">
+            <label>الأيقونة</label>
+            <select data-service-field="icon">
+              ${ICON_OPTIONS.map(opt => `<option value="${opt.value}" ${opt.value === s.icon ? 'selected' : ''}>${opt.label}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>وصف مختصر</label>
+          <textarea data-service-field="shortDesc" rows="2">${esc(s.shortDesc || '')}</textarea>
+        </div>
+        <div class="field">
+          <label>وصف كامل</label>
+          <textarea data-service-field="fullDesc" rows="3">${esc(s.fullDesc || '')}</textarea>
+        </div>
+        <div class="field">
+          <label>المميزات <span class="hint">(اضغط Enter بعد كل ميزة)</span></label>
+          <div class="chip-input" data-service-field="features">
+            ${(s.features || []).map(f => `<span class="chip">${esc(f)} <button onclick="this.parentElement.remove(); updateService(${idx})">×</button></span>`).join('')}
+            <input type="text" placeholder="اكتب ميزة واضغط Enter">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>الترتيب</label>
+            <input type="number" data-service-field="order" value="${s.order || 1}">
+          </div>
+          <div class="field" style="display:flex; align-items:end; gap:1.5rem;">
+            <label class="check"><input type="checkbox" data-service-field="featured" ${s.featured ? 'checked' : ''}><span>مميزة</span></label>
+            <label class="check"><input type="checkbox" data-service-field="active" ${s.active !== false ? 'checked' : ''}><span>نشطة</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Bind events for services
+  $$('.list-item[data-idx]', list).forEach(item => {
+    const idx = parseInt(item.dataset.idx);
+    $$('[data-service-field]', item).forEach(input => {
+      if (input.classList.contains('chip-input')) return;
+      const handler = () => {
+        const field = input.dataset.serviceField;
+        state.services[idx][field] =
+          input.type === 'checkbox' ? input.checked :
+          input.type === 'number' ? parseInt(input.value) || 0 :
+          input.value;
+        markChanged('services');
+      };
+      input.addEventListener('input', handler);
+      input.addEventListener('change', handler);
+    });
+
+    // Chip input for features
+    const chipInput = $('.chip-input[data-service-field="features"]', item);
+    if (chipInput) {
+      const textInput = $('input', chipInput);
+      textInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && textInput.value.trim()) {
+          e.preventDefault();
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          chip.innerHTML = `${esc(textInput.value.trim())} <button>×</button>`;
+          chip.querySelector('button').onclick = () => {
+            chip.remove();
+            updateService(idx);
+          };
+          chipInput.insertBefore(chip, textInput);
+          textInput.value = '';
+          updateService(idx);
+        }
+      });
+    }
+  });
+}
+
+function updateService(idx) {
+  const item = $(`.list-item[data-idx="${idx}"]`);
+  if (!item) return;
+  const chipInput = $('.chip-input', item);
+  const features = $$('.chip', chipInput).map(c => c.textContent.replace('×', '').trim());
+  state.services[idx].features = features;
+  markChanged('services');
+}
+
+function addService() {
+  const maxId = state.services.reduce((m, s) => Math.max(m, s.id || 0), 0);
+  const maxOrder = state.services.reduce((m, s) => Math.max(m, s.order || 0), 0);
+  state.services.push({
+    id: maxId + 1,
+    title: 'خدمة جديدة',
+    shortDesc: '',
+    fullDesc: '',
+    features: [],
+    icon: 'snowflake',
+    order: maxOrder + 1,
+    featured: false,
+    active: true,
+  });
+  markChanged('services');
+  $('#stat-services').textContent = state.services.length;
+  renderServices();
+  toast('✓ تمت الإضافة', 'success');
+  // Open the newly added
+  setTimeout(() => {
+    const last = $$('.list-item', $('#services-list')).pop();
+    if (last) last.classList.add('open');
+  }, 50);
+}
+
+function deleteService(idx) {
+  if (!confirm(`هل تريد حذف "${state.services[idx].title}"؟`)) return;
+  state.services.splice(idx, 1);
+  markChanged('services');
+  $('#stat-services').textContent = state.services.length;
+  renderServices();
+  toast('تم الحذف', '');
+}
+
+function moveService(idx, dir) {
+  const newIdx = idx + dir;
+  if (newIdx < 0 || newIdx >= state.services.length) return;
+  [state.services[idx], state.services[newIdx]] = [state.services[newIdx], state.services[idx]];
+  // Update order values
+  state.services.forEach((s, i) => s.order = i + 1);
+  markChanged('services');
+  renderServices();
+}
+
+// ════════════════════════════════════════════════════════════════
+// PROJECTS
+// ════════════════════════════════════════════════════════════════
+function renderProjects() {
+  const list = $('#projects-list');
+  if (state.projects.length === 0) {
+    list.innerHTML = '<div class="empty"><div class="empty-icon">🏗</div><p>لا توجد مشاريع. اضغط "إضافة مشروع" للبدء.</p></div>';
+    return;
+  }
+
+  list.innerHTML = state.projects.map((p, idx) => `
+    <div class="list-item ${p.active === false ? 'inactive' : ''}" data-idx="${idx}">
+      <div class="list-item-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="list-item-title">
+          <span>${esc(p.title)}</span>
+          ${p.featured ? '<span class="badge featured">مميز</span>' : ''}
+          ${p.category ? `<span class="badge">${esc(p.category)}</span>` : ''}
+        </div>
+        <div class="list-item-actions" onclick="event.stopPropagation()">
+          <button class="icon-btn danger" onclick="deleteProject(${idx})" title="حذف">🗑</button>
+        </div>
+      </div>
+      <div class="list-item-body">
+        <div class="field">
+          <label>العنوان</label>
+          <input type="text" data-project-field="title" value="${esc(p.title)}">
+        </div>
+        <div class="field">
+          <label>الوصف</label>
+          <textarea data-project-field="description" rows="2">${esc(p.description || '')}</textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>التصنيف</label>
+            <input type="text" data-project-field="category" value="${esc(p.category || '')}">
+          </div>
+          <div class="field">
+            <label>المدينة</label>
+            <input type="text" data-project-field="location" value="${esc(p.location || '')}">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>العميل</label>
+            <input type="text" data-project-field="client" value="${esc(p.client || '')}">
+          </div>
+          <div class="field">
+            <label>مسار الصورة <span class="hint">(assets/images/projects/...)</span></label>
+            <input type="text" dir="ltr" data-project-field="image" value="${esc(p.image || '')}">
+          </div>
+        </div>
+        <div class="field" style="display:flex; gap:1.5rem;">
+          <label class="check"><input type="checkbox" data-project-field="featured" ${p.featured ? 'checked' : ''}><span>مميز</span></label>
+          <label class="check"><input type="checkbox" data-project-field="active" ${p.active !== false ? 'checked' : ''}><span>نشط</span></label>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  $$('.list-item[data-idx]', list).forEach(item => {
+    const idx = parseInt(item.dataset.idx);
+    $$('[data-project-field]', item).forEach(input => {
+      const handler = () => {
+        const field = input.dataset.projectField;
+        state.projects[idx][field] = input.type === 'checkbox' ? input.checked : input.value;
+        markChanged('projects');
+      };
+      input.addEventListener('input', handler);
+      input.addEventListener('change', handler);
+    });
+  });
+}
+
+function addProject() {
+  const maxId = state.projects.reduce((m, p) => Math.max(m, p.id || 0), 0);
+  state.projects.push({
+    id: maxId + 1,
+    title: 'مشروع جديد',
+    description: '',
+    image: '',
+    category: '',
+    client: '',
+    location: '',
+    featured: false,
+    active: true,
+  });
+  markChanged('projects');
+  $('#stat-projects').textContent = state.projects.length;
+  renderProjects();
+  toast('✓ تمت الإضافة', 'success');
+  setTimeout(() => {
+    const last = $$('.list-item', $('#projects-list')).pop();
+    if (last) last.classList.add('open');
+  }, 50);
+}
+
+function deleteProject(idx) {
+  if (!confirm(`هل تريد حذف "${state.projects[idx].title}"؟`)) return;
+  state.projects.splice(idx, 1);
+  markChanged('projects');
+  $('#stat-projects').textContent = state.projects.length;
+  renderProjects();
+  toast('تم الحذف');
+}
+
+// ════════════════════════════════════════════════════════════════
+// TESTIMONIALS
+// ════════════════════════════════════════════════════════════════
+function renderTestimonials() {
+  const list = $('#testimonials-list');
+  if (state.testimonials.length === 0) {
+    list.innerHTML = '<div class="empty"><div class="empty-icon">💬</div><p>لا توجد آراء. اضغط "إضافة رأي" للبدء.</p></div>';
+    return;
+  }
+
+  list.innerHTML = state.testimonials.map((t, idx) => `
+    <div class="list-item ${t.active === false ? 'inactive' : ''}" data-idx="${idx}">
+      <div class="list-item-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="list-item-title">
+          <span>${esc(t.name)}</span>
+          <span style="color:#f59e0b;">${'★'.repeat(t.rating || 5)}</span>
+          ${t.city ? `<span class="badge">${esc(t.city)}</span>` : ''}
+        </div>
+        <div class="list-item-actions" onclick="event.stopPropagation()">
+          <button class="icon-btn danger" onclick="deleteTestimonial(${idx})" title="حذف">🗑</button>
+        </div>
+      </div>
+      <div class="list-item-body">
+        <div class="field-row">
+          <div class="field">
+            <label>اسم العميل</label>
+            <input type="text" data-testimonial-field="name" value="${esc(t.name || '')}">
+          </div>
+          <div class="field">
+            <label>الصفة</label>
+            <input type="text" data-testimonial-field="title" value="${esc(t.title || '')}">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>المدينة</label>
+            <input type="text" data-testimonial-field="city" value="${esc(t.city || '')}">
+          </div>
+          <div class="field">
+            <label>التقييم (1-5)</label>
+            <input type="number" min="1" max="5" data-testimonial-field="rating" value="${t.rating || 5}">
+          </div>
+        </div>
+        <div class="field">
+          <label>التعليق</label>
+          <textarea data-testimonial-field="comment" rows="3">${esc(t.comment || '')}</textarea>
+        </div>
+        <div class="field" style="display:flex; gap:1.5rem;">
+          <label class="check"><input type="checkbox" data-testimonial-field="featured" ${t.featured ? 'checked' : ''}><span>مميز</span></label>
+          <label class="check"><input type="checkbox" data-testimonial-field="active" ${t.active !== false ? 'checked' : ''}><span>نشط</span></label>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  $$('.list-item[data-idx]', list).forEach(item => {
+    const idx = parseInt(item.dataset.idx);
+    $$('[data-testimonial-field]', item).forEach(input => {
+      const handler = () => {
+        const field = input.dataset.testimonialField;
+        state.testimonials[idx][field] =
+          input.type === 'checkbox' ? input.checked :
+          input.type === 'number' ? parseInt(input.value) || 5 :
+          input.value;
+        markChanged('testimonials');
+      };
+      input.addEventListener('input', handler);
+      input.addEventListener('change', handler);
+    });
+  });
+}
+
+function addTestimonial() {
+  const maxId = state.testimonials.reduce((m, t) => Math.max(m, t.id || 0), 0);
+  state.testimonials.push({
+    id: maxId + 1,
+    name: 'عميل جديد',
+    title: '',
+    city: '',
+    comment: '',
+    rating: 5,
+    featured: false,
+    active: true,
+  });
+  markChanged('testimonials');
+  $('#stat-testimonials').textContent = state.testimonials.length;
+  renderTestimonials();
+  toast('✓ تمت الإضافة', 'success');
+  setTimeout(() => {
+    const last = $$('.list-item', $('#testimonials-list')).pop();
+    if (last) last.classList.add('open');
+  }, 50);
+}
+
+function deleteTestimonial(idx) {
+  if (!confirm(`هل تريد حذف رأي "${state.testimonials[idx].name}"؟`)) return;
+  state.testimonials.splice(idx, 1);
+  markChanged('testimonials');
+  $('#stat-testimonials').textContent = state.testimonials.length;
+  renderTestimonials();
+  toast('تم الحذف');
+}
+
+// ════════════════════════════════════════════════════════════════
+// CONTENT (pages)
+// ════════════════════════════════════════════════════════════════
+function renderContent() {
+  const c = state.content;
+  if (!c) return;
+
+  $('#content-form').innerHTML = `
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span>🎯 القسم الرئيسي (Hero)</span>
+        <span>▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>العنوان الرئيسي</label>
+          <input type="text" data-content="hero.titleAr" value="${esc(c.hero?.titleAr || '')}">
+        </div>
+        <div class="field">
+          <label>العنوان الفرعي</label>
+          <textarea data-content="hero.subtitleAr" rows="2">${esc(c.hero?.subtitleAr || '')}</textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span>🏢 عن المؤسسة</span>
+        <span>▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>العنوان</label>
+          <input type="text" data-content="about.titleAr" value="${esc(c.about?.titleAr || '')}">
+        </div>
+        <div class="field">
+          <label>النص الكامل</label>
+          <textarea data-content="about.fullTextAr" rows="5">${esc(c.about?.fullTextAr || '')}</textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span>👁 الرؤية والرسالة</span>
+        <span>▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>نص الرؤية</label>
+          <textarea data-content="vision.textAr" rows="3">${esc(c.vision?.textAr || '')}</textarea>
+        </div>
+        <div class="field">
+          <label>نص الرسالة</label>
+          <textarea data-content="mission.textAr" rows="3">${esc(c.mission?.textAr || '')}</textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span>💎 القيم</span>
+        <span>▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>قائمة القيم <span class="hint">(قيمة في كل سطر)</span></label>
+          <textarea data-content="values.items" rows="5">${(c.values?.items || []).join('\n')}</textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <span>📣 دعوة للعمل (CTA)</span>
+        <span>▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>العنوان</label>
+          <input type="text" data-content="cta.titleAr" value="${esc(c.cta?.titleAr || '')}">
+        </div>
+        <div class="field">
+          <label>العنوان الفرعي</label>
+          <textarea data-content="cta.subtitleAr" rows="2">${esc(c.cta?.subtitleAr || '')}</textarea>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:0.75rem; font-size:0.8rem; color:#075985;">
+      ℹ️ أقسام أخرى (لماذا نحن، آلية العمل، إلخ) قابلة للتعديل مباشرة في ملف <code>data/site-content.json</code>
+    </div>
+  `;
+
+  $$('#content-form [data-content]').forEach(input => {
+    input.addEventListener('input', () => {
+      const path = input.dataset.content.split('.');
+      let obj = state.content;
+      for (let i = 0; i < path.length - 1; i++) obj = obj[path[i]] = obj[path[i]] || {};
+      const key = path[path.length - 1];
+      if (key === 'items') {
+        obj[key] = input.value.split('\n').map(s => s.trim()).filter(Boolean);
+      } else {
+        obj[key] = input.value;
+      }
+      markChanged('content');
+    });
+  });
+}
+
+// ════════════════════════════════════════════════════════════════
+// SAVE / Download ZIP
+// ════════════════════════════════════════════════════════════════
+function openSaveModal() {
+  if (state.changed.size === 0) {
+    toast('لا توجد تغييرات للحفظ');
+    return;
+  }
+  $('#save-modal').classList.add('show');
+}
+
+function closeSaveModal() {
+  $('#save-modal').classList.remove('show');
+}
+
+async function downloadZip() {
+  try {
+    const zip = new JSZip();
+    const dataFolder = zip.folder('data');
+
+    dataFolder.file('settings.json', JSON.stringify(state.settings, null, 2));
+    dataFolder.file('services.json', JSON.stringify({ items: state.services }, null, 2));
+    dataFolder.file('projects.json', JSON.stringify({ items: state.projects }, null, 2));
+    dataFolder.file('testimonials.json', JSON.stringify({ items: state.testimonials }, null, 2));
+    dataFolder.file('site-content.json', JSON.stringify(state.content, null, 2));
+
+    // Add instructions
+    zip.file('INSTRUCTIONS.txt',
+`تعليمات استخدام الحزمة
+═══════════════════════
+
+١. استخرج محتويات هذا الملف (ZIP)
+٢. ستجد مجلد "data/" فيه ٥ ملفات JSON محدّثة
+٣. انسخ هذه الملفات إلى:
+   C:\\Users\\...\\alrosh-v4\\data\\
+   (سيسأل عن الاستبدال — اضغط "نعم" للكل)
+٤. افتح https://app.netlify.com/drop
+٥. اسحب مجلد alrosh-v4 كاملاً
+٦. ✅ الموقع محدّث
+
+تاريخ التصدير: ${new Date().toLocaleString('ar-SA')}
+`);
+
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `alrosh-data-${new Date().toISOString().split('T')[0]}.zip`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    state.changed.clear();
+    $('#stat-changes').textContent = 0;
+    closeSaveModal();
+    toast('✓ تم التنزيل — اتبع INSTRUCTIONS.txt داخل الملف', 'success');
+  } catch (err) {
+    console.error(err);
+    toast('⚠ فشل التنزيل — تحقق من المتصفح', 'error');
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+// Init
+// ════════════════════════════════════════════════════════════════
+loadData();
+
+// Warn on leave if unsaved
+window.addEventListener('beforeunload', (e) => {
+  if (state.changed.size > 0) {
+    e.preventDefault();
+    e.returnValue = 'لديك تغييرات غير محفوظة.';
+  }
+});
+
+</script>
+
+</body>
+</html>

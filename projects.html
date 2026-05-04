@@ -3,27 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>أعمالنا — معرض مشاريع التكييف | مؤسسة الروش</title>
-  <meta name="description" content="معرض أعمال مؤسسة الروش — مشاريع منجزة في الرياض، جدة، الدمام، وباقي مدن المملكة. تكييف مركزي، سبليت، عقود صيانة.">
+  <title>أعمالنا — مؤسسة الروش لأعمال التكييف</title>
+  <meta name="description" content="معرض أعمال مؤسسة الروش — مشاريع منجزة في جميع مدن المملكة.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://alroush.sa/projects.html">
+  <link rel="canonical" href="https://prismatic-meringue-a8cf70.netlify.app/projects.html">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_SA">
-  <meta property="og:title" content="أعمالنا — معرض المشاريع">
-  <meta property="og:description" content="نماذج من مشاريعنا المنجزة بإتقان واحترافية">
+  <meta property="og:title" content="أعمالنا — مؤسسة الروش">
+  <meta property="og:description" content="نماذج من مشاريعنا المنجزة">
   <meta property="og:url" content="https://alroush.sa/projects.html">
-  <meta property="og:image" content="https://alroush.sa/assets/images/logo/logo.png">
 
   <meta name="theme-color" content="#0369a1">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
-  <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
+  <link rel="icon" type="image/png" href="assets/images/logo/logo.png.jpeg">
 </head>
 <body>
 
@@ -38,8 +37,8 @@
         <span>/</span>
         <span>أعمالنا</span>
       </nav>
-      <h1>معرض أعمالنا</h1>
-      <p>نماذج من مشاريعنا المنجزة بإتقان واحترافية</p>
+      <h1>أعمالنا المنجزة</h1>
+      <p>نماذج من مشاريعنا في مختلف القطاعات</p>
     </div>
   </section>
 
@@ -51,39 +50,20 @@
     </div>
   </section>
 
-  <!-- Counters banner -->
-  <section class="section" style="background: var(--gradient-dark); color: white; padding: var(--space-16) 0;">
+  <section class="cta-section">
     <div class="container">
-      <div class="grid" style="grid-template-columns: repeat(2, 1fr); gap: var(--space-6); text-align: center;" id="counters-grid">
-        <div>
-          <div style="font-size: var(--text-4xl); font-weight: 900; font-family: var(--font-en);" id="c-projects">250+</div>
-          <div style="color: var(--brand-200); font-size: var(--text-sm);">مشروع منجز</div>
-        </div>
-        <div>
-          <div style="font-size: var(--text-4xl); font-weight: 900; font-family: var(--font-en);" id="c-clients">180+</div>
-          <div style="color: var(--brand-200); font-size: var(--text-sm);">عميل راضي</div>
-        </div>
-        <div>
-          <div style="font-size: var(--text-4xl); font-weight: 900; font-family: var(--font-en);" id="c-experience">10+</div>
-          <div style="color: var(--brand-200); font-size: var(--text-sm);">سنوات خبرة</div>
-        </div>
-        <div>
-          <div style="font-size: var(--text-4xl); font-weight: 900; font-family: var(--font-en);">100%</div>
-          <div style="color: var(--brand-200); font-size: var(--text-sm);">رضا العملاء</div>
-        </div>
+      <h2>مشروعك التالي يستحق الأفضل</h2>
+      <p>تواصل معنا واحصل على استشارة فنية مجانية</p>
+      <div class="cta-buttons">
+        <a href="request-service.html" class="btn btn-lg btn-primary">اطلب خدمة الآن</a>
+        <a href="#" class="btn btn-lg btn-outline-white" data-bind-href="whatsapp-url" target="_blank" rel="noopener noreferrer">واتساب مباشر</a>
       </div>
     </div>
   </section>
 
-  <div id="cta-container"></div>
-
 </main>
 
 <div id="footer-container"></div>
-
-<style>
-  @media (min-width: 768px) { #counters-grid { grid-template-columns: repeat(4, 1fr) !important; } }
-</style>
 
 <script src="assets/js/utils.js"></script>
 <script src="assets/js/main.js"></script>
@@ -91,23 +71,6 @@
 <script src="assets/js/footer.js"></script>
 <script src="assets/js/settings.js"></script>
 <script src="assets/js/projects.js"></script>
-
-<script>
-  (async () => {
-    const res = await fetch('components/cta.html');
-    if (res.ok) document.getElementById('cta-container').innerHTML = await res.text();
-  })();
-
-  (async () => {
-    const { loadJSON, $ } = window.Utils;
-    const s = await loadJSON('data/settings.json');
-    if (s?.counters) {
-      $('#c-projects').textContent   = (s.counters.projects   ?? 0) + '+';
-      $('#c-clients').textContent    = (s.counters.clients    ?? 0) + '+';
-      $('#c-experience').textContent = (s.counters.experienceYears ?? 0) + '+';
-    }
-  })();
-</script>
 
 </body>
 </html>

@@ -1,8 +1,14 @@
 User-agent: *
 Allow: /
 
-# استثناء ملفات البيانات الداخلية من الفهرسة
+# منع فهرسة الملفات الإدارية والخاصة
+Disallow: /admin/
 Disallow: /data/
-Disallow: /components/
+Disallow: /PRIVATE-INFO.md
+Disallow: /CMS-SETUP.md
+Disallow: /README.md
+Disallow: /*.cmd
+Disallow: /*.bak
 
-Sitemap: https://alroush.sa/sitemap.xml
+# Sitemap
+Sitemap: https://prismatic-meringue-a8cf70.netlify.app/sitemap.xml

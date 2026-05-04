@@ -1,180 +1,219 @@
 # 🌬️ مؤسسة الروش لأعمال التكييف — الموقع الرسمي
 
-> موقع Static احترافي **+ لوحة تحكم خفيفة**  
-> HTML + CSS + JavaScript + Decap CMS — بدون Backend، بدون قاعدة بيانات.
+> **المعاينة المؤقتة (Netlify):** [https://prismatic-meringue-a8cf70.netlify.app](https://prismatic-meringue-a8cf70.netlify.app)
+> **النشر النهائي:** Hostinger مع PHP Admin Panel
+>
+> موقع Static + لوحة تحكم PHP خفيفة — بدون قاعدة بيانات (JSON-CMS)
 
 ---
 
-## 📑 الأدلّة
+## 📐 المعمارية
 
-| الملف | الغرض |
-|-------|-------|
-| **[CMS-SETUP.md](CMS-SETUP.md)** ⭐⭐ | إعداد لوحة التحكم (خطوة بخطوة — 30 دقيقة) |
-| **[GO-LIVE.md](GO-LIVE.md)** | دليل الإطلاق العام |
-| **[QA-CHECKLIST.md](QA-CHECKLIST.md)** | قائمة اختبار شاملة |
-| **admin/README.md** | دليل استخدام الأدمن |
-| **PRIVATE-INFO.md** | 🔒 بيانات بنكية (خاصة — لا تُنشر) |
-| **README.md** | هذا الملف |
-
----
-
-## 🚀 البدء السريع
-
-### ① الإعداد الأول (مرة واحدة — 30 دقيقة):
-اتبع **[CMS-SETUP.md](CMS-SETUP.md)** — يرشدك خطوة بخطوة:
-- رفع على GitHub
-- ربط Netlify
-- تفعيل Identity & Git Gateway
-- دعوة نفسك كأدمن
-
-### ② بعد الإعداد — التحديثات اليومية:
-- افتح: `https://your-site.netlify.app/admin/`
-- عدّل أي شيء
-- اضغط Publish
-- ✨ التحديث مباشر على الموقع
-
----
-
-## ✅ الميزات
-
-- ⚡ **موقع Static سريع** — لا backend، ~150KB
-- 🎨 **لوحة تحكم ويب** (`/admin`) — بدون برمجة
-- 📝 **تعديل سحابي** — من أي مكان بالعالم، من أي جهاز
-- 🖼️ **رفع صور** — درغ آند دروب من اللوحة
-- 📱 **متجاوب 100%** — جوال، تابلت، ديسكتوب
-- 📧 **نماذج Formspree** — مع fallback إلى WhatsApp/البريد
-- 🔄 **Fallback ذكي** لكل البيانات المفقودة
-- 🌙 **RTL كامل** مع خطوط عربية
-- 🔍 **SEO كامل** — OG + Schema.org + Sitemap
-- 🛡️ **آمن** — Invite-only، Headers محمية، لا أسرار مكشوفة
+```
+┌─────────────────────────────────────────────────────┐
+│              الموقع الأمامي (Static)                  │
+│   HTML + CSS + Vanilla JavaScript                    │
+│   يقرأ البيانات من /data/*.json                      │
+└─────────────────────────────────────────────────────┘
+                        ↕ (يقرأ ويكتب)
+┌─────────────────────────────────────────────────────┐
+│              ملفات JSON في /data/                     │
+│   settings.json · site-content.json                  │
+│   services.json · projects.json                      │
+└─────────────────────────────────────────────────────┘
+                        ↕ (يحرر عبر)
+┌─────────────────────────────────────────────────────┐
+│            لوحة التحكم PHP في /admin/                 │
+│   Sessions + CSRF + bcrypt + rate limit              │
+└─────────────────────────────────────────────────────┘
+                        ↕ (يستقبل من)
+┌─────────────────────────────────────────────────────┐
+│            API endpoints في /api/                     │
+│   submit-service.php · submit-contact.php            │
+│   upload-image.php                                    │
+└─────────────────────────────────────────────────────┘
+                        ↕ (يخزن في)
+┌─────────────────────────────────────────────────────┐
+│      رسائل وطلبات في /storage/messages/               │
+│   service-requests.json · contact-messages.json      │
+└─────────────────────────────────────────────────────┘
+```
 
 ---
 
-## 🏗️ البنية
+## 📁 بنية المشروع
 
 ```
 alrosh-v4/
 │
-├── index.html              الصفحة الرئيسية
-├── about.html              من نحن
-├── services.html           خدماتنا
-├── projects.html           أعمالنا
-├── request-service.html    طلب خدمة
-├── contact.html            تواصل معنا
-├── 404.html                صفحة غير موجودة
+├── 📄 الصفحات الأمامية (HTML)
+│   ├── index.html, about.html, services.html
+│   ├── projects.html, contact.html, request-service.html
+│   └── 404.html
 │
-├── assets/
-│   ├── css/
-│   │   ├── variables.css   نظام الألوان والمسافات
-│   │   ├── main.css        التنسيق الأساسي
-│   │   └── responsive.css  تعديلات الشاشات
-│   ├── js/
-│   │   ├── utils.js        دوال مساعدة + validators
-│   │   ├── main.js         smooth scroll + lazy images
-│   │   ├── header.js       تحميل الهيدر
-│   │   ├── footer.js       تحميل الفوتر
-│   │   ├── settings.js     تطبيق الإعدادات الديناميكية
-│   │   ├── services.js     عرض الخدمات
-│   │   ├── projects.js     عرض المشاريع
-│   │   ├── testimonials.js عرض آراء العملاء
-│   │   ├── request-form.js نموذج طلب خدمة
-│   │   └── contact-form.js نموذج التواصل
+├── 🎨 assets/
+│   ├── css/  (variables.css, main.css, responsive.css)
+│   ├── js/   (utils.js, main.js, header.js, footer.js,
+│   │          settings.js, services.js, projects.js,
+│   │          request-form.js, contact-form.js)
 │   └── images/
-│       ├── logo/           ضع شعار الشركة هنا
-│       └── projects/       صور المشاريع
+│       ├── logo/logo.png.jpeg
+│       └── uploads/    ← الصور المرفوعة من CMS
 │
-├── components/             مكونات قابلة لإعادة الاستخدام
-│   ├── header.html
-│   ├── footer.html
-│   └── cta.html
+├── 🧩 components/  (header.html, footer.html)
 │
-├── data/                   ⭐ البيانات (عدّل من هنا)
-│   ├── settings.json       معلومات الشركة + Formspree
+├── 📊 data/        ← قاعدة البيانات (JSON)
+│   ├── settings.json       بيانات الشركة + إحصائيات
+│   ├── site-content.json   نصوص الصفحات + FAQ + Why Us
 │   ├── services.json       الخدمات
-│   ├── projects.json       المشاريع
-│   ├── testimonials.json   آراء العملاء
-│   └── site-content.json   نصوص الصفحات
+│   └── projects.json       المشاريع
 │
-├── robots.txt              للـ SEO
-├── sitemap.xml             خريطة الموقع
-├── netlify.toml            إعدادات Netlify (أمان + cache)
-├── preview.cmd             تشغيل محلي (Windows)
+├── 🔐 admin/       ← لوحة التحكم PHP
+│   ├── index.php           router
+│   ├── login.php           تسجيل الدخول
+│   ├── logout.php
+│   ├── dashboard.php       الرئيسية مع stats
+│   ├── settings.php        إعدادات الشركة
+│   ├── content.php         تحرير النصوص (FAQ, Hero, ...)
+│   ├── services.php        CRUD للخدمات
+│   ├── projects.php        CRUD للمشاريع + رفع صور
+│   ├── inbox.php           الرسائل والطلبات
+│   ├── change-password.php
+│   ├── config.php          الإعدادات + كلمة المرور (hash)
+│   ├── inc/
+│   │   ├── auth.php        مصادقة + sessions + CSRF
+│   │   ├── helpers.php     قراءة/كتابة JSON
+│   │   ├── header.php / footer.php / sidebar.php
+│   │   └── .htaccess       (Deny all)
+│   ├── assets/
+│   │   ├── admin.css
+│   │   └── admin.js
+│   └── .htaccess
 │
-├── GO-LIVE.md              دليل الإطلاق
-├── QA-CHECKLIST.md         قائمة اختبار
-└── README.md               هذا الملف
+├── 🔌 api/         ← API endpoints
+│   ├── submit-service.php   استقبال طلبات الخدمة
+│   ├── submit-contact.php   استقبال رسائل التواصل
+│   └── upload-image.php     رفع الصور (للأدمن)
+│
+├── 💾 storage/     ← التخزين الخاص (محجوب من الويب)
+│   ├── messages/
+│   │   ├── service-requests.json
+│   │   └── contact-messages.json
+│   ├── login-attempts.json   (تتبع محاولات الدخول)
+│   ├── rate-limit.json       (حماية API)
+│   ├── admin-password.txt    (hash بعد التغيير)
+│   └── .htaccess             (Deny all)
+│
+├── 🛠️  ملفات الإعداد
+│   ├── .htaccess             قواعد Apache
+│   ├── netlify.toml          (للمعاينة فقط)
+│   ├── robots.txt
+│   └── sitemap.xml
+│
+├── 📘 الوثائق
+│   ├── README.md             هذا الملف
+│   ├── HOSTINGER-DEPLOY.md   دليل النشر على Hostinger
+│   └── PRIVATE-INFO.md       🔒 بيانات بنكية (لا تُنشر)
+│
+└── 🧹 سكربتات (محلية)
+    ├── preview.cmd          خادم Python محلي (الموقع فقط)
+    ├── preview-php.cmd      خادم PHP محلي (الموقع + الأدمن)
+    └── clean-decap.cmd      حذف ملفات Decap (لا تشغّله الآن)
 ```
 
 ---
 
-## ✏️ التعديلات الشائعة
+## 🔐 لوحة التحكم
 
-### تغيير رقم الهاتف:
-`data/settings.json` → `contact.phone` و `contact.whatsapp`
+### الوصول
+- **محلياً:** `http://localhost:8000/admin/` (بعد تشغيل `preview-php.cmd`)
+- **على الإنتاج:** `https://yourdomain.sa/admin/`
 
-### إضافة خدمة جديدة:
-`data/services.json` → انسخ آخر كائن → غيّر القيم
+### بيانات الدخول الافتراضية
+```
+Username: admin
+Password: Alroush@2026
+```
 
-### تغيير النصوص في الصفحة الرئيسية:
-`data/site-content.json` → عدّل `hero.titleAr` و `hero.subtitleAr`
+### ⚠ بعد أول دخول
+1. اذهب إلى **القائمة → تغيير كلمة المرور**
+2. أدخل كلمة مرور قوية جديدة (8+ حرف، حرف كبير، رقم)
 
-### إضافة شعار:
-ضع `logo.png` في `assets/images/logo/`
+### الأقسام المتاحة
+| القسم | الوصف |
+|------|-------|
+| 🏠 الرئيسية | Dashboard مع إحصائيات + أحدث الرسائل |
+| 📋 الرسائل والطلبات | Inbox مع تبويبين (طلبات / تواصل) + رد سريع |
+| ⚙️ إعدادات الموقع | بيانات الشركة، التواصل، الإحصائيات، SEO |
+| 📝 نصوص الصفحات | Hero, About, FAQ, Why Us، آلية العمل |
+| 🛠 الخدمات | CRUD كامل (إضافة/تعديل/حذف/تفعيل) |
+| 🏗 المشاريع | CRUD + رفع صور بضغط GD |
+| 🔒 تغيير كلمة المرور | bcrypt hash |
 
-### تفعيل النماذج:
-راجع قسم **Formspree** في [GO-LIVE.md](GO-LIVE.md)
-
----
-
-## 🔍 الأسئلة الشائعة
-
-**ق: هل يحتاج إلى استضافة خاصة؟**  
-ج: لا. Netlify مجاني تماماً لهذا الحجم. أو Hostinger كبديل.
-
-**ق: ما الحد الأقصى للزوار مجاناً؟**  
-ج: Netlify: 100GB شهرياً (~مليون زيارة). كافٍ لأي شركة.
-
-**ق: هل أحتاج معرفة برمجة للتعديل؟**  
-ج: لا. فقط JSON — نصوص بسيطة.
-
-**ق: ماذا لو زادت الرسائل عن 50؟**  
-ج: Formspree Pro بـ $10/شهر = 1000 رسالة، أو استخدم Google Forms (مجاني بلا حدود).
-
-**ق: هل الموقع آمن؟**  
-ج: نعم — لا backend، لا قاعدة بيانات، لا ثغرات. الـ headers الأمنية مضبوطة في `netlify.toml`.
-
-**ق: كيف أضيف تتبع Google Analytics؟**  
-ج: أضف كود GA4 في `<head>` كل صفحة، أو أخبرني وسأضيفه.
-
----
-
-## 🎯 الحالة الحالية
-
-| البند | الحالة |
-|-------|:------:|
-| البنية الأساسية | ✅ مكتمل |
-| الصفحات الست + 404 | ✅ مكتمل |
-| JSON ديناميكي | ✅ مكتمل |
-| Responsive | ✅ مكتمل |
-| SEO (Meta + OG + Schema) | ✅ مكتمل |
-| Fallback للبيانات | ✅ مكتمل |
-| نماذج Formspree + بدائل | ✅ مكتمل |
-| Accessibility | ✅ مكتمل |
-| Netlify config | ✅ مكتمل |
-| التوثيق | ✅ مكتمل |
+### الميزات الأمنية
+- ✅ Sessions آمنة (HttpOnly + SameSite Strict)
+- ✅ CSRF tokens في كل النماذج
+- ✅ bcrypt للـ password
+- ✅ Lockout بعد 5 محاولات خاطئة (15 دقيقة)
+- ✅ User-Agent fingerprint
+- ✅ Rate limiting في API (5 طلبات/IP/ساعة)
+- ✅ Honeypot ضد البوتات
+- ✅ MIME type validation للصور
+- ✅ ملفات تنفيذية ممنوعة من الرفع
 
 ---
 
-## 📞 الشركة
+## 📥 استقبال الرسائل (3 طبقات)
 
-**مؤسسة الروش لأعمال التكييف**  
-AL ROUSH FOR AIR CONDITIONING
+```
+العميل يضغط "إرسال"
+       ↓
+① PHP API (/api/submit-*.php) — الأساسي
+   ✓ يحفظ في /storage/messages/*.json
+   ↓ (إن فشل)
+② Formspree — احتياطي (إن فُعّل من الإعدادات)
+   ↓ (إن فشل)
+③ WhatsApp / mailto — أزرار بديلة للعميل
+```
+
+**النتيجة:** لا تضيع رسالة أبداً.
+
+---
+
+## 🚀 سير العمل اليومي
+
+| تريد أن... | افعل |
+|----------|------|
+| **تعدّل أي محتوى** | افتح `/admin/` ← عدّل ← احفظ |
+| **تعاين محلياً** | دابل-كليك على `preview-php.cmd` |
+| **ترى الرسائل الجديدة** | `/admin/inbox.php` |
+| **ترفع صورة لمشروع** | `/admin/projects.php` ← اختر المشروع ← ارفع |
+| **تنشر التحديث** | على Hostinger: ارفع التغييرات عبر FTP/File Manager |
+
+---
+
+## 🌐 النشر
+
+### للمعاينة (Netlify - مؤقت)
+- `git push` → Netlify ينشر تلقائياً
+- ⚠ لوحة التحكم PHP **لن تعمل** على Netlify (PHP غير مدعوم)
+- النماذج لن ترسل (تستخدم WhatsApp fallback)
+
+### للإنتاج (Hostinger - النهائي)
+- راجع الدليل المفصّل: **`HOSTINGER-DEPLOY.md`**
+- متطلب: PHP 8.2+ مع امتدادات gd, fileinfo, mbstring
+
+---
+
+## 📞 معلومات الشركة
+
+**مؤسسة الروش لأعمال التكييف**
 
 - الرقم الضريبي: `310633278700003`
 - السجل التجاري: `3550147423`
+- الهوية اللونية: `#0ea5e9` (Sky Blue)
 
-> 🔒 البيانات البنكية (الآيبان، اسم البنك) **لا تُنشر على الموقع العام**.  
-> هي محفوظة في `PRIVATE-INFO.md` للمرجع الإداري فقط، وتُرسل للعميل في الفاتورة عند الحاجة.
+> 🔒 البيانات البنكية في `PRIVATE-INFO.md` (لا تُنشر علناً)
 
 ---
 

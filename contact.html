@@ -6,14 +6,14 @@
   <title>تواصل معنا — مؤسسة الروش لأعمال التكييف</title>
   <meta name="description" content="تواصل مع مؤسسة الروش — هاتف، واتساب، بريد إلكتروني. فريقنا جاهز للرد على استفساراتك على مدار الساعة.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://alroush.sa/contact.html">
+  <link rel="canonical" href="https://prismatic-meringue-a8cf70.netlify.app/contact.html">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_SA">
   <meta property="og:title" content="تواصل معنا — مؤسسة الروش">
   <meta property="og:description" content="فريقنا جاهز للرد على استفساراتك">
-  <meta property="og:url" content="https://alroush.sa/contact.html">
-  <meta property="og:image" content="https://alroush.sa/assets/images/logo/logo.png">
+  <meta property="og:url" content="https://prismatic-meringue-a8cf70.netlify.app/contact.html">
+  <meta property="og:image" content="https://prismatic-meringue-a8cf70.netlify.app/assets/images/logo/logo.png.jpeg">
 
   <meta name="theme-color" content="#0369a1">
 
@@ -23,7 +23,7 @@
 
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
-  <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
+  <link rel="icon" type="image/png" href="assets/images/logo/logo.png.jpeg">
 </head>
 <body>
 
@@ -96,7 +96,15 @@
           <div class="form-body">
             <div id="contact-alert"></div>
 
-            <form id="contact-form" novalidate>
+            <form id="contact-form"
+                  name="contact-message"
+                  method="POST"
+                  novalidate>
+              <!-- Honeypot (anti-spam) -->
+              <p style="position:absolute; left:-9999px; opacity:0;" aria-hidden="true">
+                <label>لا تملأ: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+              </p>
+
               <div class="form-group">
                 <label class="form-label required" for="ct-name">الاسم الكامل</label>
                 <input id="ct-name" name="name" type="text" class="form-input" required maxlength="100" placeholder="أدخل اسمك">

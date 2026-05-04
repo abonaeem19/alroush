@@ -192,7 +192,7 @@ alrosh-v4\preview.cmd
 ### Google Search Console
 1. https://search.google.com/search-console
 2. أضف الموقع
-3. قدّم sitemap: `https://alroush.sa/sitemap.xml`
+3. قدّم sitemap: `https://prismatic-meringue-a8cf70.netlify.app/sitemap.xml`
 
 ### Google Analytics (اختياري)
 إذا أردت تتبع الزوار — أخبرني وسأضيف الكود.
